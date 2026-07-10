@@ -221,8 +221,11 @@ class Signer:
 
     def sign(self, value: str | bytes) -> bytes:
         """Signs the given string."""
+        # Normalize once so the payload bytes and the signed bytes are
+        # guaranteed to be the same representation.
         value = want_bytes(value)
-        return value + self.sep + self.get_signature(value)
+        signature = self.get_signature(value)
+        return value + self.sep + signature
 
     def verify_signature(self, value: str | bytes, sig: str | bytes) -> bool:
         """Verifies the signature for the given value."""
